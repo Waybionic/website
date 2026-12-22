@@ -1,17 +1,28 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import {
+  isAllowedOrigin,
+  readLimitedBody,
+  RETRY_AFTER_SECONDS,
+  takeSubmissionSlot
+} from "./guard";
 
 export const runtime = "nodejs";
 
-type ContactPayload = {
-  firstName?: string;
-  lastName?: string;
-  fullName?: string;
-  email?: string;
-  message?: string;
+type ContactPayload = Partial<
+  Record<"firstName" | "lastName" | "fullName" | "email" | "message" | "website", unknown>
+>;
+
+const maxLengths = {
+  firstName: 100,
+  lastName: 100,
+  fullName: 201, // first name, space, last name
+  email: 254,
+  message: 5000
 };
 
-const emailPattern = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+// Commas, semicolons and angle brackets would let one value hold several addresses.
+const emailPattern = /^[^@\s<>,;]+@[^@\s<>,;]+\.[^@\s<>,;]+$/;
 
 function escapeHtml(value: string) {
   return value
@@ -22,26 +33,54 @@ function escapeHtml(value: string) {
     .replace(/'/g, "&#39;");
 }
 
-function normalize(value?: string) {
+function normalize(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
 }
 
+/** For values used in mail headers: also removes control characters, including line breaks. */
+function normalizeHeader(value: unknown) {
+  return typeof value === "string" ? value.replace(/[\x00-\x1f\x7f]/g, "").trim() : "";
+}
+
 export async function POST(request: Request) {
+  if (!isAllowedOrigin(request.headers.get("origin"))) {
+    return NextResponse.json(
+      { error: "This request is not allowed." },
+      { status: 403 }
+    );
+  }
+
   let payload: ContactPayload;
 
   try {
-    payload = (await request.json()) as ContactPayload;
-  } catch (error) {
+    const body = await readLimitedBody(request);
+    if (body === null) {
+      return NextResponse.json(
+        { error: "Your message is too long." },
+        { status: 413 }
+      );
+    }
+    const parsed: unknown = JSON.parse(body);
+    if (typeof parsed !== "object" || parsed === null || Array.isArray(parsed)) {
+      throw new TypeError("Expected a JSON object.");
+    }
+    payload = parsed;
+  } catch {
     return NextResponse.json(
       { error: "Invalid request payload." },
       { status: 400 }
     );
   }
 
-  const firstName = normalize(payload.firstName);
-  const lastName = normalize(payload.lastName);
-  const fullName = normalize(payload.fullName) || `${firstName} ${lastName}`.trim();
-  const email = normalize(payload.email);
+  // Honeypot: people never see this field. Report success so bots do not adapt.
+  if (normalize(payload.website)) {
+    return NextResponse.json({ ok: true });
+  }
+
+  const firstName = normalizeHeader(payload.firstName);
+  const lastName = normalizeHeader(payload.lastName);
+  const fullName = normalizeHeader(payload.fullName) || `${firstName} ${lastName}`.trim();
+  const email = normalizeHeader(payload.email);
   const message = normalize(payload.message);
 
   if (!firstName || !lastName || !email) {
@@ -51,10 +90,35 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!emailPattern.test(email)) {
+  if (
+    firstName.length > maxLengths.firstName ||
+    lastName.length > maxLengths.lastName ||
+    fullName.length > maxLengths.fullName
+  ) {
+    return NextResponse.json(
+      { error: "Please enter a shorter name." },
+      { status: 400 }
+    );
+  }
+
+  if (message.length > maxLengths.message) {
+    return NextResponse.json(
+      { error: `Please keep your message under ${maxLengths.message} characters.` },
+      { status: 400 }
+    );
+  }
+
+  if (email.length > maxLengths.email || !emailPattern.test(email)) {
     return NextResponse.json(
       { error: "Please enter a valid email address." },
       { status: 400 }
+    );
+  }
+
+  if (!takeSubmissionSlot(request)) {
+    return NextResponse.json(
+      { error: "Too many messages. Please try again in a few minutes." },
+      { status: 429, headers: { "Retry-After": String(RETRY_AFTER_SECONDS) } }
     );
   }
 

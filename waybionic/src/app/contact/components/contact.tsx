@@ -15,6 +15,7 @@ export default function Contact() {
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [status, setStatus] = useState("");
   const [statusType, setStatusType] = useState<"success" | "error" | "">("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -39,6 +40,7 @@ export default function Contact() {
           fullName,
           email,
           message,
+          website,
         })
       });
 
@@ -104,6 +106,20 @@ export default function Contact() {
   return (
     <div className="contact-form-wrapper flex flex-col justify-center w-full px-12 py-16">
       <form onSubmit={handleSubmit} className="space-y-5">
+        {/* honeypot: hidden from people, bots that fill every field are ignored by the API */}
+        <div hidden>
+          <label htmlFor="website">leave this empty</label>
+          <input
+            type="text"
+            id="website"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
+
         {/* first + last name */}
         <div className="contact-name-row flex gap-4">
           <div className="flex-1">
