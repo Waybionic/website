@@ -1,43 +1,34 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-
-declare global {
-  interface Window { pdfjsLib: any; }
-}
-
-const PDFJS_VERSION = "3.11.174";
-const PDFJS_CDN = `https://unpkg.com/pdfjs-dist@${PDFJS_VERSION}/build`;
+import type { PDFDocumentLoadingTask } from "pdfjs-dist";
 
 export default function PdfViewer({ file }: { file: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     let cancelled = false;
-
-    if (window.pdfjsLib) {
-      render();
-      return () => { cancelled = true; };
-    }
-
-    const script = document.createElement("script");
-    script.src = `${PDFJS_CDN}/pdf.min.js`;
-    script.onload = () => {
-      window.pdfjsLib.GlobalWorkerOptions.workerSrc = `${PDFJS_CDN}/pdf.worker.min.js`;
-      if (!cancelled) render();
-    };
-    document.head.appendChild(script);
+    let loadingTask: PDFDocumentLoadingTask | undefined;
 
     async function render() {
-      if (!containerRef.current) return;
-      const lib = window.pdfjsLib;
-      const pdf = await lib.getDocument(file).promise;
+      // Loaded on demand: pdf.js is large and needs browser globals that prerendering lacks.
+      // The legacy build includes polyfills for older browsers. Use the minified file: names
+      // in pdf.mjs clash with webpack's own and break the page under `next dev`.
+      const pdfjs = await import("pdfjs-dist/legacy/build/pdf.min.mjs");
+      if (cancelled) return;
+      pdfjs.GlobalWorkerOptions.workerSrc = new URL(
+        "pdfjs-dist/legacy/build/pdf.worker.min.mjs",
+        import.meta.url,
+      ).toString();
+
+      loadingTask = pdfjs.getDocument({ url: file, isEvalSupported: false });
+      const pdf = await loadingTask.promise;
       if (cancelled || !containerRef.current) return;
       containerRef.current.innerHTML = "";
 
       for (let i = 1; i <= pdf.numPages; i++) {
-        if (cancelled || !containerRef.current) return;
         const page = await pdf.getPage(i);
+        if (cancelled || !containerRef.current) return;
         // render at 2x for sharpness, scale down w/ css
         const viewport = page.getViewport({ scale: 2 });
 
@@ -53,11 +44,18 @@ export default function PdfViewer({ file }: { file: string }) {
           containerRef.current.appendChild(divider);
         }
         containerRef.current.appendChild(canvas);
-        await page.render({ canvasContext: canvas.getContext("2d"), viewport }).promise;
+        await page.render({ canvas, viewport }).promise;
       }
     }
 
-    return () => { cancelled = true; };
+    render().catch((error) => {
+      if (!cancelled) console.error("The PDF could not be displayed.", error);
+    });
+
+    return () => {
+      cancelled = true;
+      void loadingTask?.destroy();
+    };
   }, [file]);
 
   return <div ref={containerRef} style={{ width: "100%" }} />;

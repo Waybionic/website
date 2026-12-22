@@ -94,6 +94,12 @@ To learn more about Next.js, take a look at the following resources:
 
 You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
+## Security
+
+- **Contact form** (`src/app/api/contact`): accepts same-origin JSON up to 16 KB with per-field length limits, at most 5 submissions per network (IPv4 address or IPv6 /64, from `CF-Connecting-IP`) and 50 in total per 10 minutes. The counters live in memory, so they reset on restart and are not shared between processes. A new site domain must be added to `siteOrigins` in `guard.ts`. Run `npm run test:contact` after changing it.
+- **Headers** (`next.config.ts`): sent on every response. The Content Security Policy is report-only and production-only; extend it before adding a third-party script, font, image or API.
+- **Sponsorship PDF**: rendered by the bundled `pdfjs-dist`, not a CDN. The version is pinned because some later 5.x releases have a known vulnerability; check the advisories before changing it.
+
 ## Deployment
 
 Every push to `main` is built and deployed automatically to the self-hosted server; server-only environment variables are configured there.

@@ -7,13 +7,15 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test:arm": "node --experimental-strip-types --test src/app/components/armRig.test.mjs"
+    "test:arm": "node --experimental-strip-types --test src/app/components/armRig.test.mjs",
+    "test:contact": "node --experimental-strip-types --test src/app/api/contact/route.test.mjs"
   },
   "dependencies": {
     "@types/three": "^0.182.0",
     "lucide-react": "1.47.0",
-    "next": "^15.5.10",
+    "next": "^15.5.31",
     "nodemailer": "^7.0.12",
+    "pdfjs-dist": "5.5.207",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-responsive-carousel": "^3.2.23",
