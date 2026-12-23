@@ -59,12 +59,12 @@ export default function Hero() {
       />
 
       {/* sparkle decorations */}
-      <span className="absolute top-[12%] left-[8%]  text-3xl select-none pointer-events-none" style={{ color: "#e0b8ff", opacity: 0.9 }}>✦</span>
-      <span className="absolute top-[20%] left-[40%] text-base select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.5 }}>✦</span>
-      <span className="hidden sm:block absolute top-[60%] left-[5%]  text-5xl select-none pointer-events-none" style={{ color: "#a0c8ff", opacity: 0.7 }}>✦</span>
-      <span className="absolute top-[75%] left-[30%] text-sm  select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.4 }}>✦</span>
-      <span className="absolute top-[8%]  right-[32%] text-xl select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.35 }}>✦</span>
-      <span className="absolute top-[45%] right-[8%] text-2xl select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.3 }}>✦</span>
+      <span aria-hidden="true" className="absolute top-[12%] left-[8%]  text-3xl select-none pointer-events-none" style={{ color: "#e0b8ff", opacity: 0.9 }}>✦</span>
+      <span aria-hidden="true" className="absolute top-[20%] left-[40%] text-base select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.5 }}>✦</span>
+      <span aria-hidden="true" className="hidden sm:block absolute top-[60%] left-[5%]  text-5xl select-none pointer-events-none" style={{ color: "#a0c8ff", opacity: 0.7 }}>✦</span>
+      <span aria-hidden="true" className="absolute top-[75%] left-[30%] text-sm  select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.4 }}>✦</span>
+      <span aria-hidden="true" className="absolute top-[8%]  right-[32%] text-xl select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.35 }}>✦</span>
+      <span aria-hidden="true" className="absolute top-[45%] right-[8%] text-2xl select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.3 }}>✦</span>
 
       {/* content */}
       <div
@@ -81,7 +81,7 @@ export default function Hero() {
             fontFamily: "var(--font-dm-sans), sans-serif",
           }}
         >
-          <span style={{ fontSize: 9 }}>✦</span> Sponsors
+          <span aria-hidden="true" style={{ fontSize: 9 }}>✦</span> Sponsors
         </div>
 
         {/* heading */}

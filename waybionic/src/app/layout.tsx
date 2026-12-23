@@ -31,7 +31,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "WAYBIONIC",
+  title: { default: "WAYBIONIC", template: "%s | WAYBIONIC" },
   description: "Website for WAYBIONIC",
 };
 
@@ -41,7 +41,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <body className={`${arimo.variable} ${epilogue.variable} ${dmSans.variable} antialiased bg-white text-gray-900`}>
         <Script
           id="ethereum-missing-guard"

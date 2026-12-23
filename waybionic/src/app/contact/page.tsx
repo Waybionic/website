@@ -1,6 +1,9 @@
+import type { Metadata } from "next";
 import Hero from "./components/hero";
 import Contact from "./components/contact";
 import Join from "./components/join";
+
+export const metadata: Metadata = { title: "Contact Us" };
 
 export default function ContactPage() {
     return (
@@ -40,7 +43,7 @@ export default function ContactPage() {
                 </div>
 
                 {/* moon */}
-                <img src="/images/Moon.png" alt="Moon" className="contact-moon" />
+                <img src="/images/Moon.png" alt="" className="contact-moon" />
 
                 {/* content */}
                 <div className="relative z-[2] flex min-h-0 w-full flex-1 flex-col lg:flex-row">

@@ -6,9 +6,11 @@ export default function Footer() {
           href="https://www.instagram.com/waybionic/?hl=en"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="WayBionic on Instagram (opens in a new tab)"
           className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
         >
           <svg
+            aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             width="16"
             height="16"
@@ -28,9 +30,11 @@ export default function Footer() {
           href="https://www.linkedin.com/company/waybionic/"
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="WayBionic on LinkedIn (opens in a new tab)"
           className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
         >
           <svg
+            aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             width="16"
             height="16"
@@ -48,9 +52,11 @@ export default function Footer() {
         </a>
         <a
           href="mailto:waybionics@gmail.com"
+          aria-label="Email WayBionic"
           className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 transition-colors"
         >
           <svg
+            aria-hidden="true"
             xmlns="http://www.w3.org/2000/svg"
             width="16"
             height="16"

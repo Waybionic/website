@@ -252,6 +252,7 @@ export default function CADViewer({ modelPath }: CADViewerProps) {
     function handleContextLost(event: Event) {
       event.preventDefault();
       if (disposed) return;
+      abortController.abort();
       demoPlaying = false;
       cancelAnimationFrame(frame);
       frame = 0;
@@ -286,9 +287,9 @@ export default function CADViewer({ modelPath }: CADViewerProps) {
         const response = await fetch(modelPath, { signal: abortController.signal });
         if (!response.ok) throw new Error('Unable to download the arm.');
         const buffer = await response.arrayBuffer();
-        if (disposed) return;
+        if (abortController.signal.aborted) return;
         const gltf = await new GLTFLoader().parseAsync(buffer, '');
-        if (disposed) {
+        if (abortController.signal.aborted) {
           disposeObject(gltf.scene);
           return;
         }
@@ -386,7 +387,7 @@ export default function CADViewer({ modelPath }: CADViewerProps) {
         setStatus('ready');
         requestRender();
       } catch {
-        if (disposed) return;
+        if (abortController.signal.aborted) return;
         setError('The arm could not be loaded. Please try again.');
         setStatus('error');
       }
@@ -412,6 +413,8 @@ export default function CADViewer({ modelPath }: CADViewerProps) {
       environment?.dispose();
       keyLight.shadow.dispose();
       renderer.dispose();
+      // dispose() keeps the WebGL context alive until garbage collection, and browsers cap live contexts.
+      if (!renderer.getContext().isContextLost()) renderer.forceContextLoss();
       renderer.domElement.remove();
     };
   }, [active, attempt, modelPath, controlId]);
@@ -437,7 +440,7 @@ export default function CADViewer({ modelPath }: CADViewerProps) {
         <div className={styles.viewTools}>
           <button type="button" className={styles.iconButton} aria-label="Zoom out" data-tooltip="Zoom out" disabled={!ready} onClick={() => actionsRef.current?.zoom(1.2)}><ZoomOut size={17} /></button>
           <button type="button" className={styles.iconButton} aria-label="Zoom in" data-tooltip="Zoom in" disabled={!ready} onClick={() => actionsRef.current?.zoom(1 / 1.2)}><ZoomIn size={17} /></button>
-          {canFullscreen && <button type="button" className={styles.iconButton} aria-label={fullscreen ? 'Exit fullscreen' : 'Expand viewer'} data-tooltip={fullscreen ? 'Exit fullscreen' : 'Expand viewer'} disabled={!ready} onClick={toggleFullscreen}>{fullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button>}
+          {canFullscreen && <button type="button" className={styles.iconButton} aria-label={fullscreen ? 'Exit fullscreen' : 'Expand viewer'} data-tooltip={fullscreen ? 'Exit fullscreen' : 'Expand viewer'} disabled={!ready && !fullscreen} onClick={toggleFullscreen}>{fullscreen ? <Minimize2 size={17} /> : <Maximize2 size={17} />}</button>}
         </div>
       </div>
 
@@ -452,11 +455,11 @@ export default function CADViewer({ modelPath }: CADViewerProps) {
       </div>
 
       <div className={styles.toolbar}>
-        <button type="button" className={styles.playButton} disabled={!ready} aria-pressed={playing} onClick={() => actionsRef.current?.play(!playing)}>
+        <button type="button" className={styles.playButton} disabled={!ready} onClick={() => actionsRef.current?.play(!playing)}>
           {playing ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" />}
           {playing ? 'Pause demo' : 'Play demo'}
         </button>
-        <button type="button" className={styles.secondaryButton} disabled={!ready} aria-label="Joint controls" aria-expanded={showJoints} aria-controls={`${controlId}-joints`} onClick={() => setShowJoints(value => !value)}><SlidersHorizontal size={17} />Joints</button>
+        <button type="button" className={styles.secondaryButton} disabled={!ready} aria-expanded={showJoints} aria-controls={`${controlId}-joints`} onClick={() => setShowJoints(value => !value)}><SlidersHorizontal size={17} />Joints</button>
         <button type="button" className={styles.iconButton} aria-label="Reset arm and view" data-tooltip="Reset arm and view" disabled={!ready} onClick={() => actionsRef.current?.reset()}><RotateCcw size={18} /></button>
       </div>
 

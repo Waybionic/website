@@ -6,10 +6,10 @@ export default function Hero() {
       className="contact-hero-content relative z-10 flex h-full min-h-0 flex-1 flex-col"
     >
       {/* sparkle decos */}
-      <div className="absolute top-8 right-10 text-white/60 text-2xl select-none">✦</div>
-      <div className="absolute top-14 right-20 text-white/30 text-sm select-none">✦</div>
-      <div className="hidden md:block absolute bottom-40 left-6 text-white/70 text-3xl select-none">✦</div>
-      <div className="hidden md:block absolute bottom-32 left-16 text-white/30 text-xs select-none">✦</div>
+      <div aria-hidden="true" className="absolute top-8 right-10 text-white/60 text-2xl select-none">✦</div>
+      <div aria-hidden="true" className="absolute top-14 right-20 text-white/30 text-sm select-none">✦</div>
+      <div aria-hidden="true" className="hidden md:block absolute bottom-40 left-6 text-white/70 text-3xl select-none">✦</div>
+      <div aria-hidden="true" className="hidden md:block absolute bottom-32 left-16 text-white/30 text-xs select-none">✦</div>
 
       {/* + contact bubble */}
       <div
@@ -32,27 +32,22 @@ export default function Hero() {
           fontWeight: 900,
           color: "white",
           lineHeight: 1.05,
-          margin: 0,
+          margin: "0 0 12px",
           fontSize: "clamp(3rem, 5.5vw, 6rem)",
         }}
       >
-        Need to
-      </h1>
-      <h1
-        style={{
-          fontFamily: "var(--font-epilogue), sans-serif",
-          fontWeight: 900,
-          lineHeight: 1.05,
-          margin: 0,
-          marginBottom: "12px",
-          fontSize: "clamp(3rem, 5.5vw, 6rem)",
-          background: "linear-gradient(to right, #A4C4C8, #c284ff)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-          backgroundClip: "text",
-        }}
-      >
-        Reach Out?
+        <span className="block">Need to</span>{" "}
+        <span
+          className="block"
+          style={{
+            background: "linear-gradient(to right, #A4C4C8, #c284ff)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+            backgroundClip: "text",
+          }}
+        >
+          Reach Out?
+        </span>
       </h1>
 
       {/* description */}

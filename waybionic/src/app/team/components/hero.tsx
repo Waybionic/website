@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 
 //─── TYPES ────────────────────────────────────────────────────────────────
 
@@ -294,9 +295,11 @@ function PersonCard({
         style={{ background: circleColor }}
       >
         {person.image ? (
-          <img
+          <Image
             src={person.image}
             alt={person.name}
+            width={176}
+            height={176}
             className="w-full h-full object-cover"
           />
         ) : (
@@ -313,7 +316,7 @@ function PersonCard({
           {person.name}
         </p>
         {person.role && (
-          <p className="text-[9px] text-gray-400 mt-0.5 uppercase tracking-wide leading-tight break-words" style={{ whiteSpace: "pre-line" }}>
+          <p className="text-[9px] text-gray-600 mt-0.5 uppercase tracking-wide leading-tight break-words" style={{ whiteSpace: "pre-line" }}>
             {person.role}
           </p>
         )}
@@ -340,7 +343,7 @@ function SectionRow({
     <div>
       <p
         className="text-[10px] font-bold tracking-widest uppercase mb-2"
-        style={{ color: "#8878a8", fontFamily: "Arimo, sans-serif" }}
+        style={{ color: "#6f5f90", fontFamily: "Arimo, sans-serif" }}
       >
         {label}
       </p>
@@ -387,6 +390,7 @@ function TeamCard({ team }: { team: Team }) {
         style={{ background: "#1D0F33", height: 84 }}
       >
         <div
+          aria-hidden="true"
           className="w-10 h-10 flex-shrink-0 flex items-center justify-center text-white"
           style={{ borderRadius: 13, background: team.iconColor }}
         >
@@ -409,12 +413,12 @@ function TeamCard({ team }: { team: Team }) {
             )
           )}
         </div>
-        <span
+        <h2
           className="text-white"
           style={{ fontFamily: "var(--font-epilogue), sans-serif", fontSize: 22, fontWeight: 600 }}
         >
           {team.name}
-        </span>
+        </h2>
         <span
           className="ml-auto text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap"
           style={{
@@ -544,12 +548,12 @@ export default function Hero() {
         />
 
         {/* sparkle decorations */}
-        <span className="absolute top-[12%] left-[8%]  text-3xl select-none pointer-events-none" style={{ color: "#e0b8ff", opacity: 0.9, transform: "translate(4px, -20px)" }}>✦</span>
-        <span className="absolute top-[18%] left-[38%] text-base select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.5 }}>✦</span>
-        <span className="absolute top-[55%] left-[5%]  text-5xl select-none pointer-events-none" style={{ color: "#a0c8ff", opacity: 0.7 }}>✦</span>
-        <span className="absolute top-[70%] left-[28%] text-sm  select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.4 }}>✦</span>
-        <span className="absolute top-[8%]  right-[32%] text-xl select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.35 }}>✦</span>
-        <span className="absolute top-[40%] right-[8%] text-2xl select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.3 }}>✦</span>
+        <span aria-hidden="true" className="absolute top-[12%] left-[8%]  text-3xl select-none pointer-events-none" style={{ color: "#e0b8ff", opacity: 0.9, transform: "translate(4px, -20px)" }}>✦</span>
+        <span aria-hidden="true" className="absolute top-[18%] left-[38%] text-base select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.5 }}>✦</span>
+        <span aria-hidden="true" className="absolute top-[55%] left-[5%]  text-5xl select-none pointer-events-none" style={{ color: "#a0c8ff", opacity: 0.7 }}>✦</span>
+        <span aria-hidden="true" className="absolute top-[70%] left-[28%] text-sm  select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.4 }}>✦</span>
+        <span aria-hidden="true" className="absolute top-[8%]  right-[32%] text-xl select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.35 }}>✦</span>
+        <span aria-hidden="true" className="absolute top-[40%] right-[8%] text-2xl select-none pointer-events-none" style={{ color: "#ffffff", opacity: 0.3 }}>✦</span>
 
         <div
           className="team-hero-container relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 flex flex-col lg:flex-row items-center gap-10 lg:gap-8"
@@ -567,28 +571,25 @@ export default function Hero() {
                 fontFamily: "var(--font-dm-sans), sans-serif",
               }}
             >
-              <span style={{ fontSize: 9 }}>✦</span> Our People
+              <span aria-hidden="true" style={{ fontSize: 9 }}>✦</span> Our People
             </div>
 
             <h1
-              className="leading-[1.05] text-white"
+              className="leading-[1.05] mb-6 text-white"
               style={{ fontFamily: "var(--font-epilogue), sans-serif", fontSize: "clamp(3.2rem, 6.5vw, 5.5rem)", fontWeight: 900 }}
             >
-              Meet the
-            </h1>
-            <h1
-              className="leading-[1.05] mb-6"
-              style={{
-                fontFamily: "var(--font-epilogue), sans-serif",
-                fontSize: "clamp(3.2rem, 6.5vw, 5.5rem)",
-                fontWeight: 900,
-                background: "linear-gradient(to right, #fea2be, #c996ff)",
-                WebkitBackgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-                backgroundClip: "text",
-              }}
-            >
-              Team.
+              <span className="block">Meet the</span>{" "}
+              <span
+                className="block"
+                style={{
+                  background: "linear-gradient(to right, #fea2be, #c996ff)",
+                  WebkitBackgroundClip: "text",
+                  WebkitTextFillColor: "transparent",
+                  backgroundClip: "text",
+                }}
+              >
+                Team.
+              </span>
             </h1>
 
             <p
@@ -605,27 +606,12 @@ export default function Hero() {
           <div className="flex items-center justify-center lg:justify-end relative py-[5vh]">
             <div className="team-stats-grid">
               {stats.map((s, i) => (
-                <div
+                <a
                   key={i}
-                  className="relative overflow-hidden flex flex-col justify-end cursor-pointer"
+                  href={s.targetId ? `#${s.targetId}` : undefined}
+                  className="relative overflow-hidden flex flex-col justify-end"
                   onMouseEnter={() => setHoveredIndex(i)}
                   onMouseLeave={() => setHoveredIndex(null)}
-                  onClick={() => {
-                    if (!s.targetId) return;
-                    const el = document.getElementById(s.targetId);
-                    if (!el) return;
-                    // Align the top of the team card under the fixed nav — not vertically
-                    // center the whole card (tall cards would land with Jr. Leads at top).
-                    const root = document.documentElement;
-                    const navRaw = getComputedStyle(root).getPropertyValue("--navbar-height").trim();
-                    const navPx =
-                      navRaw.endsWith("px")
-                        ? parseFloat(navRaw)
-                        : parseFloat(navRaw) || 80;
-                    const gap = 12;
-                    const y = el.getBoundingClientRect().top + window.scrollY - navPx - gap;
-                    window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
-                  }}
                   style={{
                     background: "rgba(255,255,255,0.13)",
                     border: "3px solid rgba(255,255,255,0.38)",
@@ -671,7 +657,7 @@ export default function Hero() {
                   >
                     {s.label}
                   </p>
-                </div>
+                </a>
               ))}
             </div>
 
@@ -692,7 +678,7 @@ export default function Hero() {
             <div className="flex-1 h-px" style={{ background: "#c8b8d8" }} />
             <p
               className="text-[10px] font-bold tracking-[0.3em] uppercase whitespace-nowrap"
-              style={{ color: "#9080c0", fontFamily: "Arimo, sans-serif" }}
+              style={{ color: "#6a5a9e", fontFamily: "Arimo, sans-serif" }}
             >
               Team Directory
             </p>

@@ -53,6 +53,12 @@ body::-webkit-scrollbar {
   display: none; /* Chrome/Safari/Opera */
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 section {
   width: 100%;
   min-height: 90vh; /* each section spans at least one viewport height */
@@ -141,6 +147,10 @@ section {
   filter: drop-shadow(0 4px 4px #29244822);
 }
 
+@media (min-width: 900px) {
+  #mission .mission-viewer { order: -1; }
+}
+
 @media (min-width: 1600px) {
   #mission h2 { font-size: 48px; }
   #mission p { font-size: 20px; }
@@ -158,7 +168,6 @@ section {
   }
 
   #mission .mission-copy {
-    order: -1;
     min-height: 0;
     width: 100%;
     max-width: 640px;
@@ -513,6 +522,12 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
+/* The fields set outline: none inline, so the focus ring needs !important. */
+.contact-form-wrapper :is(input, textarea):focus-visible {
+  outline: 2px solid var(--color-dark-purple) !important;
+  outline-offset: 2px;
+}
+
 .pdf-scroll {
   scrollbar-width: thin;
   scrollbar-color: rgba(68, 59, 114, 0.5) transparent;
@@ -542,5 +557,17 @@ h1, h2, h3, h4, h5, h6 {
   }
   100% {
     filter: drop-shadow(0 0 16px #fff200) drop-shadow(0 0 32px #fff200);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear-rotate,
+  .astronaut-animate-container,
+  .astronaut-booster-flame,
+  .flame-inner,
+  .flame-mid,
+  .flame-outer,
+  .animate-rock {
+    animation: none;
   }
 }

@@ -10,9 +10,6 @@ export default function Mission() {
   return (
     <section id="mission" aria-labelledby="mission-title">
       <div className="mission-grid">
-        <div className="mission-viewer">
-          <CADViewer modelPath="/models/mechanical_arm-09-21-26.glb" />
-        </div>
         <div className="mission-copy">
           <div className="mission-note">
             <Image
@@ -38,6 +35,9 @@ export default function Mission() {
               className="mission-mascot"
             />
           </div>
+        </div>
+        <div className="mission-viewer">
+          <CADViewer modelPath="/models/mechanical_arm-09-21-26.glb" />
         </div>
       </div>
     </section>

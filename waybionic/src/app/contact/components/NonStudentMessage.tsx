@@ -18,6 +18,7 @@ const NonStudentMessage = ({ typeOfContact }: NonStudentMessageProps) => {
   return (
     <>
       <label
+        htmlFor="message"
         className="block text-sm font-medium text-gray-700 mb-2"
       >
         {messageDictionary[typeOfContact] || "Please enter additional information"}
