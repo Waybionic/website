@@ -15,18 +15,22 @@ export default function NavBar() {
 
   return (
     <nav
+      aria-label="Main"
       className="fixed top-0 left-0 w-full z-50 bg-white pt-[env(safe-area-inset-top)]"
       style={{ height: "var(--navbar-height)" }}
     >
       <div className="relative flex items-center justify-between px-4 py-2 h-full">
         {/* Hamburger Button (visible on small screens) */}
         <button
+          type="button"
           className="md:hidden p-2"
           style={{ color: "var(--color-dark-purple)" }}
           onClick={() => setIsOpen(!isOpen)}
           aria-label="Toggle Menu"
+          aria-expanded={isOpen}
+          aria-controls="mobile-menu"
         >
-          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+          <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             {isOpen ? (
               <path
                 fillRule="evenodd"
@@ -55,10 +59,15 @@ export default function NavBar() {
 
         {/* Logo and Brand Name */}
         <div className="absolute left-1/2 -translate-x-1/2 md:relative md:left-0 md:translate-x-0 md:ml-2 flex items-center gap-2">
-          <a href="/" className="flex items-center gap-2">
+          <Link
+            href="/"
+            className="flex items-center gap-2"
+            aria-label="WayBionic home"
+            onClick={() => setIsOpen(false)}
+          >
             <Image
               src="/images/logo.png"
-              alt="Logo"
+              alt=""
               width={48}
               height={48}
               className="object-contain"
@@ -74,7 +83,7 @@ export default function NavBar() {
             >
               WAYBIONIC
             </span>
-          </a>
+          </Link>
         </div>
 
         {/* Desktop Nav Links (visible on md and up) */}
@@ -94,10 +103,11 @@ export default function NavBar() {
 
       {/* Mobile Menu (shown when isOpen = true) */}
       <div
-        className={`md:hidden fixed left-0 right-0 top-[var(--navbar-height)] z-40 flex flex-col items-start space-y-4 px-6 pt-6 pb-6 bg-white rounded-b-xl transition-opacity duration-500 ${
+        id="mobile-menu"
+        className={`md:hidden fixed left-0 right-0 top-[var(--navbar-height)] z-40 flex flex-col items-start space-y-4 px-6 pt-6 pb-6 bg-white rounded-b-xl transition-[opacity,visibility] duration-500 ${
           isOpen
-            ? "opacity-100 pointer-events-auto"
-            : "opacity-0 pointer-events-none"
+            ? "visible opacity-100 pointer-events-auto"
+            : "invisible opacity-0 pointer-events-none"
         }`}
         style={{ width: "100vw" }}
       >

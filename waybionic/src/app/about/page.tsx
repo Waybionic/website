@@ -168,7 +168,7 @@ export default function About() {
                     {project.technologies.map(technology => <li key={technology}>{technology}</li>)}
                   </ul>
                 </div>
-                <a className="about-text-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`View ${project.name} on GitHub (opens in a new tab)`}>
+                <a className="about-text-link" href={project.href} target="_blank" rel="noopener noreferrer" aria-label={`View on GitHub: ${project.name} (opens in a new tab)`}>
                   View on GitHub <ArrowUpRight size={18} aria-hidden="true" />
                 </a>
               </article>

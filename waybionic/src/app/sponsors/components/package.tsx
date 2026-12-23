@@ -13,7 +13,7 @@ export default function Package() {
           <div className="flex-1 h-px" style={{ background: "#c8b8d8" }} />
           <p
             className="text-[10px] font-bold tracking-[0.3em] uppercase whitespace-nowrap"
-            style={{ color: "#9080c0", fontFamily: "Arimo, sans-serif" }}
+            style={{ color: "#6a5a9e", fontFamily: "Arimo, sans-serif" }}
           >
             Sponsors
           </p>
@@ -50,6 +50,9 @@ export default function Package() {
           style={{ borderRadius: "12px", width: "90%", overflow: "hidden" }}
         >
           <div
+            tabIndex={0}
+            role="region"
+            aria-label="Sponsorship package preview"
             className="pdf-scroll overflow-y-auto overflow-x-hidden h-[600px] sm:h-[970px]"
             style={{ marginRight: "0px" }}
           >
@@ -62,6 +65,7 @@ export default function Package() {
           <a
             href="/sponsors/sponsorship-package.pdf"
             download
+            aria-label="Download the sponsorship package (PDF)"
             style={{
               backgroundColor: "#B9AFD2",
               color: "white",
@@ -74,7 +78,7 @@ export default function Package() {
               display: "inline-block",
             }}
           >
-            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+            <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 3v13M7 11l5 5 5-5"/>
               <path d="M5 21h14"/>
             </svg>
